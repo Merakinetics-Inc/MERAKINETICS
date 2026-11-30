@@ -6,7 +6,7 @@
    (configurator buttons, Preorder, Facility Planning Kit, Notify Me, the Wefunder link).
    Never sent: form inputs, page text or titles, query strings, the #fragment, referrers, location (GeoIP is off).
    No session replay, autocapture, heatmaps, console logs, error capture, surveys or feature flags; the SDK build
-   used cannot download extra scripts. Do Not Track and Global Privacy Control are honoured.
+   used (npm posthog-js, served from vendor/) cannot download extra scripts. Do Not Track and Global Privacy Control are honoured.
    The visitor's choice: localStorage mk-analytics = 'yes' | 'no'. "Analytics settings" in the footer asks again. */
 (function () {
   'use strict';
@@ -15,8 +15,9 @@
     posthogHost: 'https://us.i.posthog.com',
     host: 'merakinetics-inc.github.io'
   };
-  var LIB = 'https://cdn.jsdelivr.net/npm/posthog-js@1.455.4/dist/array.no-external.js';
-  var SRI = 'sha384-HtKKUIynp41St17v9R/wgk6wjB259vYQVj4gJrkgNO7phXC1kDyvZkGjJNmiah7y';
+  // posthog-js installed with npm (package.json) and copied here by `npm run vendor`; served from this site
+  var LIB = 'vendor/posthog/array.no-external.js';   // posthog-js 1.455.4
+  var LIB_SRI = 'sha384-HtKKUIynp41St17v9R/wgk6wjB259vYQVj4gJrkgNO7phXC1kDyvZkGjJNmiah7y';
   var KEY = 'mk-analytics', DEBUG = 'mk-analytics-debug';
   // the only events the site sends
   var EVENTS = {
@@ -57,7 +58,7 @@
     if (loading) return loading;
     loading = new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = LIB; s.integrity = SRI; s.crossOrigin = 'anonymous'; s.async = true;
+      s.src = LIB; s.integrity = LIB_SRI; s.crossOrigin = 'anonymous'; s.async = true;
       s.onload = function () { window.posthog ? res(window.posthog) : rej(new Error('PostHog did not load')); };
       s.onerror = function () { rej(new Error('PostHog could not load')); };
       document.head.appendChild(s);
