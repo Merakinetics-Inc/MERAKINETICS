@@ -4213,6 +4213,17 @@
   /* ── BUBBLE LOGO SVG overrides ── */
   .mk-bubble-logo:hover { filter: brightness(1.15) drop-shadow(0 0 12px rgba(0,200,180,0.55)) !important; }
 
+
+  /* ── USAGE ANALYTICS ASK (analytics.js) ── */
+  #mk-an-ask { position: fixed; left: 16px; bottom: 16px; z-index: 9999; max-width: 360px; padding: 14px 16px;
+    background: #111; border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.5);
+    color: var(--grey); font: 13px/1.5 'Barlow', sans-serif; }
+  #mk-an-ask b { color: var(--white); }
+  #mk-an-ask .mk-an-row { display: flex; gap: 8px; margin-top: 10px; }
+  #mk-an-ask .mk-an-btn { cursor: pointer; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--accent);
+    background: var(--accent); color: #0a0a0a; font: 600 13px 'Barlow', sans-serif; }
+  #mk-an-ask .mk-an-btn.ghost { background: transparent; color: var(--accent); }
+  @media (max-width: 480px) { #mk-an-ask { left: 8px; right: 8px; bottom: 8px; max-width: none; } }
 </style>
 </head>
 <body>
@@ -5302,6 +5313,7 @@
   }
 
   function autoLayout() {
+    window.mkTrack?.('configurator_auto_arranged');
     const canvas = document.getElementById('floorCanvas');
     const w = canvas.offsetWidth, h = canvas.offsetHeight;
     const items = document.querySelectorAll('.ar-floor-item');
@@ -5325,6 +5337,7 @@
   }
 
   function applyAISuggestion() {
+    window.mkTrack?.('configurator_ai_suggestion_applied');
     const canvas = document.getElementById('floorCanvas');
     const w = canvas.offsetWidth;
     ['fi-iso1','fi-iso2'].forEach((id, i) => {
@@ -5334,6 +5347,7 @@
   }
 
   function exportLayout() {
+    window.mkTrack?.('configurator_blueprint_export_requested');
     alert('Blueprint exported! In production, this would generate a PDF floor plan with all dimensions, equipment specs, and AR anchor points for on-site installation.');
   }
 </script>
@@ -6355,7 +6369,7 @@
   <!-- Bottom footer row -->
   <div class="footer-bottom">
     <div class="footer-copy">
-      © 2025 MERAKINETICS INC. All Rights Reserved.&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.oxefit.com/terms-policies" target="_blank" rel="noopener" class="footer-policy-link">Terms &amp; Policies</a>
+      © 2025 MERAKINETICS INC. All Rights Reserved.&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.oxefit.com/terms-policies" target="_blank" rel="noopener" class="footer-policy-link">Terms &amp; Policies</a><span data-mk-an-settings>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#" class="footer-policy-link">Analytics settings</a></span>
     </div>
     <div class="footer-social">
       <!-- Instagram -->
@@ -6397,6 +6411,7 @@
   </div>
 </footer>
 
+<script src="analytics.js"></script>
 <script>
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
@@ -6433,6 +6448,25 @@
 
   const aiSection = document.querySelector('.ai-section');
   if (aiSection) counterObserver.observe(aiSection);
+
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('a[href*="wefunder.com"]')) {
+      window.mkTrack?.('investment_cta_clicked');
+      return;
+    }
+
+    const button = event.target.closest('button');
+    if (!button) return;
+
+    const label = button.textContent.trim();
+    if (label.includes('Preorder')) {
+      window.mkTrack?.('preorder_intent_clicked');
+    } else if (label.includes('Facility Planning Kit')) {
+      window.mkTrack?.('facility_planning_kit_requested');
+    } else if (label === 'Notify Me') {
+      window.mkTrack?.('early_access_notification_requested');
+    }
+  });
 </script>
 </body>
 </html>
