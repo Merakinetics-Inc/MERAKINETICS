@@ -3,7 +3,7 @@
    Runs only on the hosted site (merakinetics-inc.github.io), never on localhost or inside Claude
    (localStorage mk-analytics-debug=1 runs a dry run locally that logs to the console and sends nothing).
    What is sent: an anonymous device id, browser/OS/screen size, the page path, and which site actions were used
-   (configurator buttons, Preorder, Facility Planning Kit, Notify Me, the Wefunder link).
+   (configurator buttons, Preorder, Facility Planning Kit, Notify Me, the Wefunder link, opening the Myo app).
    Never sent: form inputs, page text or titles, query strings, the #fragment, referrers, location (GeoIP is off).
    No session replay, autocapture, heatmaps, console logs, error capture, surveys or feature flags; the SDK build
    used (npm posthog-js, served from vendor/) cannot download extra scripts. Do Not Track and Global Privacy Control are honoured.
@@ -24,7 +24,7 @@
     '$pageview': 1, site_opened: 1,
     configurator_auto_arranged: 1, configurator_ai_suggestion_applied: 1, configurator_blueprint_export_requested: 1,
     investment_cta_clicked: 1, preorder_intent_clicked: 1, facility_planning_kit_requested: 1,
-    early_access_notification_requested: 1
+    early_access_notification_requested: 1, myo_app_opened: 1
   };
   // the only properties that leave the browser; everything else the SDK adds is dropped
   var KEEP = ['token', 'distinct_id', '$device_id', '$session_id', '$window_id', '$insert_id', '$time', '$lib', '$lib_version',

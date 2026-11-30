@@ -655,6 +655,13 @@
     display: inline-block;
   }
 
+  /* header items never wrap; tighter spacing on mid-width screens */
+  .nav-links a, .btn-nav, .btn-nav-invest { white-space: nowrap; }
+  @media (max-width: 1100px) {
+    .nav-links { gap: 20px; }
+    .btn-nav { padding: 10px 16px; }
+  }
+
   /* Responsive */
   @media (max-width: 768px) {
     nav { padding: 0 20px; }
@@ -4358,33 +4365,31 @@
     </div>
   </div>
   <ul class="nav-links">
-    <li><a href="#">Products</a></li>
-    <li><a href="#products">Technology</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#technology">Technology</a></li>
     <li><a href="#software">Software</a></li>
     <li><a href="#configurator">Configurator</a></li>
+    <li><a href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" data-myo-app>Myo App</a></li>
   </ul>
   <div style="display:flex;gap:10px;align-items:center;">
     <a href="https://wefunder.com/merakineticsinc" target="_blank" rel="noopener" class="btn-nav-invest">Invest</a>
-    <button class="btn-nav">Preorder Now</button>
+    <button class="btn-nav" data-go="mailto:ahmed.hassan@merakinetics.com?subject=Preorder%3A%20Merakinetics%20equipment">Preorder Now</button>
   </div>
 </nav>
 
 <!-- ── SECONDARY NAV BAR ── -->
 <div class="sec-nav">
   <div class="sec-nav-inner">
-    <a class="sec-nav-link active" href="#">Home</a>
-    <a class="sec-nav-link" href="#">About Us</a>
-    <a class="sec-nav-link" href="#">News</a>
-    <a class="sec-nav-link" href="#">Careers</a>
-    <a class="sec-nav-link" href="#">Blog</a>
-    <a class="sec-nav-link" href="#">Testimonials</a>
-    <a class="sec-nav-link" href="#">Support</a>
-    <a class="sec-nav-link highlight" href="#">Use HSA/FSA</a>
+    <a class="sec-nav-link active" href="#top">Home</a>
+    <a class="sec-nav-link" href="#about">About Us</a>
+    <a class="sec-nav-link" href="mailto:ahmed.hassan@merakinetics.com?subject=Careers%20at%20Merakinetics">Careers</a>
+    <a class="sec-nav-link" href="mailto:ahmed.hassan@merakinetics.com?subject=Support%20request">Support</a>
+    <a class="sec-nav-link" href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" data-myo-app>Myo App</a>
   </div>
 </div>
 
 <!-- ── HERO ── -->
-<section class="hero">
+<section class="hero" id="top">
   <div class="hero-eyebrow">Redefine Your Fitness Journey</div>
   <h1>Engineer Your<br><span>Kinetic Mastery.</span></h1>
   <p class="hero-sub">Every rep. Every movement. Precisely measured, analyzed, and optimized just for you. This is not fitness equipment — this is an entirely new ecosystem.</p>
@@ -4671,7 +4676,7 @@
     </div>
   </div>
 
-  <button class="btn-primary" style="margin-top:32px;">Preorder Now — Join the Revolution</button>
+  <button class="btn-primary" style="margin-top:32px;" data-go="mailto:ahmed.hassan@merakinetics.com?subject=Preorder%3A%20Merakinetics%20equipment">Preorder Now — Join the Revolution</button>
 
   <!-- Feature cards -->
   <div class="feature-grid reveal" style="max-width:900px;width:100%;margin-top:60px;">
@@ -4708,7 +4713,7 @@
 <div class="sep"></div>
 
 <!-- ── ECOSYSTEM SECTION ── -->
-<section class="ecosystem">
+<section class="ecosystem" id="about">
   <div class="section-header reveal">
     <h2>Build Your Complete Ecosystem.</h2>
     <div class="accent-line"></div>
@@ -4771,7 +4776,7 @@
   </div>
 
   <div style="text-align:center;margin:20px 0 40px;">
-    <button class="btn-primary" style="opacity:1;animation:none;">Request a Facility Planning Kit</button>
+    <button class="btn-primary" style="opacity:1;animation:none;" data-go="mailto:ahmed.hassan@merakinetics.com?subject=Facility%20Planning%20Kit%20request">Request a Facility Planning Kit</button>
   </div>
 
   <div class="feature-grid reveal">
@@ -4808,7 +4813,7 @@
 <div class="sep"></div>
 
 <!-- ── AI SECTION ── -->
-<section class="ai-section">
+<section class="ai-section" id="technology">
   <div class="section-header reveal">
     <h2>Unlock Your Kinetic Potential with AI.</h2>
     <div class="accent-line"></div>
@@ -4860,7 +4865,7 @@
   </div>
 
   <div style="text-align:center;margin:20px 0 40px;">
-    <button class="btn-primary" style="opacity:1;animation:none;">Explore the AI Technology</button>
+    <button class="btn-primary" style="opacity:1;animation:none;" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/" data-myo-app>Explore the AI Technology</button>
   </div>
 
   <div class="feature-grid reveal">
@@ -5430,7 +5435,7 @@
   </div>
 
   <div style="text-align:center;margin:40px 0 0;">
-    <button class="btn-primary" style="opacity:1;animation:none;">Preorder Now — Secure Your Place</button>
+    <button class="btn-primary" style="opacity:1;animation:none;" data-go="mailto:ahmed.hassan@merakinetics.com?subject=Preorder%3A%20Merakinetics%20equipment">Preorder Now — Secure Your Place</button>
   </div>
 </section>
 
@@ -5445,8 +5450,8 @@
       <h2 class="app-hero-title">The Myokinetics<br><span>OS.</span></h2>
       <p class="app-hero-desc">One unified platform connecting every machine, every rep, and every data point into a single intelligent biomechanical ecosystem. Your training intelligence — in your pocket, on your display, and inside every Merakinetics machine.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <button class="app-btn-primary">Download the App</button>
-        <button class="app-btn-secondary">View API Docs</button>
+        <button class="app-btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/" data-myo-app>Open the Myo App</button>
+        <button class="app-btn-secondary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/#system" data-myo-app>View System Architecture</button>
       </div>
     </div>
 
@@ -5710,8 +5715,8 @@
       <div class="app-cta-sub">Available on iOS, Android, and pre-installed on all Merakinetics machines.</div>
     </div>
     <div class="app-cta-btns">
-      <button class="app-btn-secondary">View Technical Specs</button>
-      <button class="app-btn-primary">Preorder & Get Early Access</button>
+      <button class="app-btn-secondary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/#learning" data-myo-app>View Technical Specs</button>
+      <button class="app-btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/" data-myo-app>Get Early Access</button>
     </div>
   </div>
 </section>
@@ -6336,11 +6341,9 @@
     <div class="footer-nav-cols">
       <div class="footer-col">
         <div class="footer-col-title">Company</div>
-        <a href="#" class="footer-col-link">Home</a>
-        <a href="#" class="footer-col-link">About Us</a>
-        <a href="#" class="footer-col-link">Careers</a>
-        <a href="#" class="footer-col-link">News</a>
-        <a href="#" class="footer-col-link">Blog</a>
+        <a href="#top" class="footer-col-link">Home</a>
+        <a href="#about" class="footer-col-link">About Us</a>
+        <a href="mailto:ahmed.hassan@merakinetics.com?subject=Careers%20at%20Merakinetics" class="footer-col-link">Careers</a>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Products</div>
@@ -6351,17 +6354,15 @@
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Platform</div>
-        <a href="#software" class="footer-col-link">Myokinetics OS</a>
+        <a href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" class="footer-col-link" data-myo-app>Myokinetics OS App</a>
         <a href="#software" class="footer-col-link">Training Programs</a>
         <a href="#software" class="footer-col-link">Nutrition Engine</a>
         <a href="#configurator" class="footer-col-link">AR Configurator</a>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Support</div>
-        <a href="#" class="footer-col-link">Support Center</a>
-        <a href="#" class="footer-col-link">Testimonials</a>
-        <a href="#" class="footer-col-link">Use HSA/FSA</a>
-        <a href="#" class="footer-col-link">Contact Us</a>
+        <a href="mailto:ahmed.hassan@merakinetics.com?subject=Support%20request" class="footer-col-link">Support Center</a>
+        <a href="mailto:ahmed.hassan@merakinetics.com" class="footer-col-link">Contact Us</a>
       </div>
     </div>
   </div>
@@ -6369,7 +6370,7 @@
   <!-- Bottom footer row -->
   <div class="footer-bottom">
     <div class="footer-copy">
-      © 2025 MERAKINETICS INC. All Rights Reserved.&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://www.oxefit.com/terms-policies" target="_blank" rel="noopener" class="footer-policy-link">Terms &amp; Policies</a><span data-mk-an-settings>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#" class="footer-policy-link">Analytics settings</a></span>
+      © 2025 MERAKINETICS INC. All Rights Reserved.&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://merakinetics-inc.github.io/Myokinetics-OS-/terms.html" target="_blank" rel="noopener" class="footer-policy-link">Terms &amp; Policies</a><span data-mk-an-settings>&nbsp;&nbsp;|&nbsp;&nbsp;<a href="#" class="footer-policy-link">Analytics settings</a></span>
     </div>
     <div class="footer-social">
       <!-- Instagram -->
@@ -6384,27 +6385,6 @@
       <a class="social-btn" href="https://www.facebook.com/p/Merakinetics-61554816279758/" target="_blank" rel="noopener" aria-label="Facebook">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-        </svg>
-      </a>
-      <!-- X / Twitter -->
-      <a class="social-btn" href="#" target="_blank" rel="noopener" aria-label="X (Twitter)">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
-      </a>
-      <!-- YouTube -->
-      <a class="social-btn" href="#" target="_blank" rel="noopener" aria-label="YouTube">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/>
-          <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
-      <!-- LinkedIn -->
-      <a class="social-btn" href="#" target="_blank" rel="noopener" aria-label="LinkedIn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/>
-          <rect x="2" y="9" width="4" height="12"/>
-          <circle cx="4" cy="4" r="2"/>
         </svg>
       </a>
     </div>
@@ -6449,7 +6429,32 @@
   const aiSection = document.querySelector('.ai-section');
   if (aiSection) counterObserver.observe(aiSection);
 
+  // buttons that go somewhere: mailto opens the mail app, everything else opens in a new tab
   document.addEventListener('click', (event) => {
+    const go = event.target.closest('[data-go]');
+    if (!go) return;
+    const url = go.getAttribute('data-go');
+    if (url.startsWith('mailto:')) location.href = url;
+    else window.open(url, '_blank', 'noopener');
+  });
+
+  // Notify Me: emails the address the visitor typed
+  const notifyBtn = document.querySelector('.roadmap-email-btn');
+  const notifyInput = document.querySelector('.roadmap-email-input');
+  if (notifyBtn && notifyInput) {
+    notifyInput.required = true;
+    notifyBtn.addEventListener('click', () => {
+      if (!notifyInput.checkValidity()) { notifyInput.reportValidity(); notifyInput.focus(); return; }
+      location.href = 'mailto:ahmed.hassan@merakinetics.com?subject=' + encodeURIComponent('Notify me: new Merakinetics products') +
+        '&body=' + encodeURIComponent('Please notify me about new products and early access.\n\nEmail: ' + notifyInput.value.trim());
+    });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-myo-app]')) {
+      window.mkTrack?.('myo_app_opened');
+      return;
+    }
     if (event.target.closest('a[href*="wefunder.com"]')) {
       window.mkTrack?.('investment_cta_clicked');
       return;
