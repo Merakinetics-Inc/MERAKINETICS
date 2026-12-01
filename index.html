@@ -4292,8 +4292,12 @@ body { transition: background-color .25s, color .25s; }
 .mk-bubble-logo text[fill="#dfe8fb"] { fill: color-mix(in srgb, var(--t-fg) 80%, var(--t-muted)); }
 .mk-bubble-logo text[fill="#8a9ccc"] { fill: var(--t-muted); }
 nav .mk-look-btn { margin-left: 8px; }
+nav .mk-mode-btn + .mk-look-btn { margin-left: 6px; }
+.mk-mode-btn .mk-ic-moon { display: none; }
+.mk-mode-btn[data-dark="false"] .mk-ic-sun { display: none; }
+.mk-mode-btn[data-dark="false"] .mk-ic-moon { display: block; }
 /* phones: the nav ran off-screen; Preorder stays available further down the page */
-@media (max-width: 600px) { nav .btn-nav { display: none; } nav .mk-look-btn { margin-left: 0; } }
+@media (max-width: 600px) { nav .btn-nav { display: none; } nav .mk-look-btn, nav .mk-mode-btn + .mk-look-btn { margin-left: 0; } nav { padding-left: 14px !important; padding-right: 14px !important; } nav .btn-nav-invest { padding: 8px 12px !important; } }
 </style>
 <script>
 /* Appearance: apply the saved scheme / mode / motion before first paint (per-device, localStorage "mk-look") */
@@ -4442,6 +4446,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <li><a href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" data-myo-app>Myo App</a></li>
   </ul>
   <div style="display:flex;gap:10px;align-items:center;">
+    <button class="mk-look-btn mk-mode-btn" id="mk-mode-btn" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="mk-ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mk-ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
     <button class="mk-look-btn" id="mk-look-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mk-look-pop" aria-label="Appearance" title="Appearance: colour scheme, mode and motion"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.6-.7 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1.1"/><circle cx="10.2" cy="7.3" r="1.1"/><circle cx="14.6" cy="7.3" r="1.1"/><circle cx="17" cy="11" r="1.1"/></svg></button>
     <a href="https://wefunder.com/merakineticsinc" target="_blank" rel="noopener" class="btn-nav-invest">Invest</a>
     <button class="btn-nav" data-go="mailto:hahmed035@gmail.com?subject=Preorder%3A%20Merakinetics%20equipment">Preorder Now</button>
@@ -6571,7 +6576,9 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   function write(){try{localStorage.setItem(KEY,JSON.stringify(look))}catch(e){}}
   function isDark(){var t=root.getAttribute('data-theme');return t==='dark'||(t!=='light'&&!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))}
   function apply(){root.setAttribute('data-scheme',look.scheme);root.setAttribute('data-fx',look.fx);if(look.mode==='auto')root.removeAttribute('data-theme');else root.setAttribute('data-theme',look.mode)}
-  var btn=document.getElementById('mk-look-btn'), box=document.getElementById('mk-look-pop');
+  var btn=document.getElementById('mk-look-btn'), box=document.getElementById('mk-look-pop'), mbtn=document.getElementById('mk-mode-btn');
+  function syncMode(){if(!mbtn)return;var d=isDark(),l=d?'Switch to light mode':'Switch to dark mode';mbtn.setAttribute('data-dark',String(d));mbtn.setAttribute('aria-label',l);mbtn.title=l}
+  if(mbtn)mbtn.addEventListener('click',function(e){e.stopPropagation();look.mode=isDark()?'light':'dark';write();apply();syncMode();if(btn&&box&&!box.hidden)render()});
   if(!btn||!box)return;
   function seg(act,list,cur,label){return '<div class="mk-lk-seg" role="group" aria-label="'+label+'">'+list.map(function(x){return '<button type="button" data-act="'+act+'" data-v="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
   function render(){var dark=isDark();
@@ -6582,12 +6589,12 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       '<p class="mk-lk-fine">Auto follows your device setting. Calm stops the moving background and animations.</p>'}
   function open(v){box.hidden=!v;btn.setAttribute('aria-expanded',String(v));if(v){render();var f=box.querySelector('.mk-lk-sw[aria-pressed="true"]');if(f)f.focus()}}
   box.addEventListener('click',function(e){var b=e.target.closest('button[data-act]');if(!b)return;var p={};p[b.dataset.act]=b.dataset.v;
-    for(var k in p)look[k]=p[k];write();apply();render();var f=box.querySelector('[data-act="'+b.dataset.act+'"][data-v="'+b.dataset.v+'"]');if(f)f.focus()});
+    for(var k in p)look[k]=p[k];write();apply();syncMode();render();var f=box.querySelector('[data-act="'+b.dataset.act+'"][data-v="'+b.dataset.v+'"]');if(f)f.focus()});
   btn.addEventListener('click',function(e){e.stopPropagation();open(box.hidden)});
   document.addEventListener('click',function(e){if(box.hidden||!e.target.isConnected||box.contains(e.target)||btn.contains(e.target))return;open(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden){open(false);btn.focus()}});
-  if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){if(look.mode==='auto'&&!box.hidden)render()})}
-  apply();
+  if(window.matchMedia){var mq=matchMedia('(prefers-color-scheme: dark)');if(mq.addEventListener)mq.addEventListener('change',function(){syncMode();if(look.mode==='auto'&&!box.hidden)render()})}
+  apply();syncMode();
 })();
 </script>
 </body>
