@@ -661,6 +661,15 @@
     .nav-links { gap: 20px; }
     .btn-nav { padding: 10px 16px; }
   }
+  /* mid widths: keep the header inside the screen. The Myo App link also sits in the bar below,
+     and if the section links still don't fit they scroll sideways instead of pushing Preorder off */
+  @media (min-width: 769px) and (max-width: 1180px) {
+    nav { padding: 0 24px; gap: 16px; }
+    .nav-logo, nav > div:last-child { flex-shrink: 0; }
+    .nav-links { gap: 16px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links .nav-li-myo { display: none; }
+  }
 
   /* Responsive */
   @media (max-width: 768px) {
@@ -2443,6 +2452,7 @@
     background: color-mix(in srgb, var(--t-line) 2%, var(--t-bg)) !important;
     border-top: 1px solid color-mix(in srgb, var(--t-vio) 20%, transparent) !important;
     padding: 0 !important;
+    display: block; /* link columns on top, copyright and socials below (the old footer rule made this one row) */
   }
 
   .footer-top {
@@ -4444,7 +4454,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <li><a href="#technology">Technology</a></li>
     <li><a href="#software">Software</a></li>
     <li><a href="#configurator">Configurator</a></li>
-    <li><a href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" data-myo-app>Myo App</a></li>
+    <li class="nav-li-myo"><a href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" data-myo-app>Myo App</a></li>
   </ul>
   <div style="display:flex;gap:10px;align-items:center;">
     <button class="mk-look-btn mk-mode-btn" id="mk-mode-btn" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="mk-ic-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="mk-ic-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
