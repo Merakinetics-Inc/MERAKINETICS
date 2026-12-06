@@ -4458,6 +4458,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 <div class="sec-nav">
   <div class="sec-nav-inner">
     <a class="sec-nav-link active" href="#top">Home</a>
+    <a class="sec-nav-link highlight" href="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website" target="_blank" rel="noopener" data-myo-start>Plan your first week</a>
     <a class="sec-nav-link" href="#about">About Us</a>
     <a class="sec-nav-link" href="mailto:hahmed035@gmail.com?subject=Careers%20at%20Merakinetics">Careers</a>
     <a class="sec-nav-link" href="mailto:hahmed035@gmail.com?subject=Support%20request">Support</a>
@@ -5527,7 +5528,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       <h2 class="app-hero-title">The Myokinetics<br><span>OS.</span></h2>
       <p class="app-hero-desc">One unified platform connecting every machine, every rep, and every data point into a single intelligent biomechanical ecosystem. Your training intelligence — in your pocket, on your display, and inside every Merakinetics machine.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <button class="app-btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/" data-myo-app>Open the Myo App</button>
+        <button class="app-btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website#start" data-myo-start>Plan your first week</button>
+        <button class="app-btn-secondary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/" data-myo-app>Open the Myo App</button>
         <button class="app-btn-secondary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/#system" data-myo-app>View System Architecture</button>
       </div>
     </div>
@@ -5793,7 +5795,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     </div>
     <div class="app-cta-btns">
       <button class="app-btn-secondary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/#learning" data-myo-app>View Technical Specs</button>
-      <button class="app-btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/" data-myo-app>Get Early Access</button>
+      <button class="app-btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website#start" data-myo-start>Plan your first week</button>
     </div>
   </div>
 </section>
@@ -6432,6 +6434,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       <div class="footer-col">
         <div class="footer-col-title">Platform</div>
         <a href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" class="footer-col-link" data-myo-app>Myokinetics OS App</a>
+        <a href="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website" target="_blank" rel="noopener" class="footer-col-link" data-myo-start>Plan Your First Week</a>
         <a href="#software" class="footer-col-link">Training Programs</a>
         <a href="#software" class="footer-col-link">Nutrition Engine</a>
         <a href="#configurator" class="footer-col-link">AR Configurator</a>
@@ -6543,6 +6546,10 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   }
 
   document.addEventListener('click', (event) => {
+    if (event.target.closest('[data-myo-start]')) {
+      window.mkTrack?.('myo_start_opened');
+      return;
+    }
     if (event.target.closest('[data-myo-app]')) {
       window.mkTrack?.('myo_app_opened');
       return;
