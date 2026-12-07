@@ -4302,6 +4302,9 @@ body { transition: background-color .25s, color .25s; }
 .mk-bubble-logo text[fill="#ffffff"] { fill: var(--t-fg); }
 .mk-bubble-logo text[fill="#dfe8fb"] { fill: color-mix(in srgb, var(--t-fg) 80%, var(--t-muted)); }
 .mk-bubble-logo text[fill="#8a9ccc"] { fill: var(--t-muted); }
+/* the logo is the home button */
+a.mk-bubble-logo { text-decoration: none; color: inherit; border-radius: 12px; }
+a.mk-bubble-logo:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 4px; }
 nav .mk-look-btn { margin-left: 8px; }
 nav .mk-mode-btn + .mk-look-btn { margin-left: 6px; }
 .mk-mode-btn .mk-ic-moon { display: none; }
@@ -4323,8 +4326,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 <!-- NAV -->
 <nav>
   <div class="nav-logo" style="gap:0;">
-    <div class="mk-bubble-logo">
-      <svg width="180" height="52" viewBox="0 0 180 52" xmlns="http://www.w3.org/2000/svg">
+    <a class="mk-bubble-logo" href="./" aria-label="Merakinetics home" title="Home" data-home>
+      <svg width="180" height="52" viewBox="0 0 180 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <defs>
           <radialGradient id="bubbleBg" cx="40%" cy="35%" r="65%">
             <stop offset="0%" stop-color="#0c1e4b"/>
@@ -4447,7 +4450,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           opacity="0.7"
         >INC.</text>
       </svg>
-    </div>
+    </a>
   </div>
   <ul class="nav-links">
     <li><a href="#products">Products</a></li>
@@ -6534,6 +6537,16 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 
   const aiSection = document.querySelector('.ai-section');
   if (aiSection) counterObserver.observe(aiSection);
+
+  // the logo is the home button: back to the top of this page without reloading (new-tab clicks still open the home page)
+  document.addEventListener('click', (event) => {
+    const home = event.target.closest('[data-home]');
+    if (!home || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const calm = document.documentElement.getAttribute('data-fx') === 'calm' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: calm ? 'instant' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
 
   // buttons that go somewhere: mailto opens the mail app, everything else opens in a new tab
   document.addEventListener('click', (event) => {
