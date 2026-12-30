@@ -4312,6 +4312,13 @@ nav .mk-mode-btn + .mk-look-btn { margin-left: 6px; }
 .mk-mode-btn[data-dark="false"] .mk-ic-moon { display: block; }
 /* phones: the nav ran off-screen; Preorder stays available further down the page */
 @media (max-width: 600px) { nav .btn-nav { display: none; } nav .mk-look-btn, nav .mk-mode-btn + .mk-look-btn { margin-left: 0; } nav { padding-left: 14px !important; padding-right: 14px !important; } nav .btn-nav-invest { padding: 8px 12px !important; } }
+/* photo on top, text always readable below it: the text used to show only on hover and was cut off on phones */
+.products-section .product-card { display: flex !important; flex-direction: column; height: auto !important; aspect-ratio: auto !important; }
+.products-section .product-card-img { position: relative !important; width: 100% !important; height: auto !important; aspect-ratio: 4 / 3 !important; }
+.products-section .product-card-overlay { display: none; }
+.products-section .product-card-info { position: static !important; flex: 1; padding: 22px 24px 26px; }
+.products-section .product-desc-list, .products-section .product-specs, .products-section .product-cta { opacity: 1 !important; transform: none !important; }
+.reserve-note { max-width: 560px; margin: 14px auto 0; padding: 0 20px; text-align: center; font-size: 16px; line-height: 1.5; color: var(--t-muted); }
 </style>
 <script>
 /* Appearance: apply the saved scheme / mode / motion before first paint (per-device, localStorage "mk-look") */
@@ -4484,7 +4491,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 <section class="hero" id="top">
   <div class="hero-eyebrow">Redefine Your Fitness Journey</div>
   <h1>Engineer Your<br><span>Kinetic Mastery.</span></h1>
-  <p class="hero-sub">Every rep. Every movement. Precisely measured, analyzed, and optimized just for you. This is not fitness equipment — this is an entirely new ecosystem.</p>
+  <p class="hero-sub">Strength machines designed around how you move, and Myo, the app that turns your sleep, training and food into a plan for today. Built-in motion sensing is planned for later models.</p>
 
   <!-- Product display -->
   <div class="hero-display">
@@ -4496,12 +4503,12 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         <div class="chart-line" style="bottom:35%;left:0;width:60%;background:var(--green);animation:drawLine 2s 1.3s both;"></div>
         <div class="chart-line" style="bottom:20%;left:0;width:70%;background:color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 40%, transparent);animation:drawLine 2s 1.6s both;"></div>
       </div>
-      <div class="machine-label">Live Biometric Feedback</div>
+      <div class="machine-label">Concept View</div>
     </div>
 
     <!-- Callouts -->
-    <div class="callout callout-tl">Live Biometric<br>Feedback</div>
-    <div class="callout callout-bl">Real-Time Symmetry<br>Tracking</div>
+    <div class="callout callout-tl">Biometric Feedback<br>(planned)</div>
+    <div class="callout callout-bl">Symmetry Tracking<br>(planned)</div>
 
     <!-- Center machine -->
     <div class="hero-machine machine-center">
@@ -4543,7 +4550,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     </div>
 
     <div class="callout callout-tr">Predictive AI<br>Guidance</div>
-    <div class="callout callout-br">Inter-Machine<br>Data Harmony</div>
+    <div class="callout callout-br">Shared Machine Data<br>(planned)</div>
   </div>
 
   
@@ -4556,10 +4563,10 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <div class="ar-header">
       <div class="ar-header-left">
         <div class="ar-live-dot"></div>
-        AR Correctional Feedback — Kinetic Precision Active
+        AR feedback — concept preview
       </div>
       <div style="display:flex;gap:20px;align-items:center;">
-        <div class="ar-status">Form Analysis Running</div>
+        <div class="ar-status">Example data, not a live reading</div>
         <div style="font-family:'Rajdhani',sans-serif;font-size:0.75rem;color:var(--grey);letter-spacing:0.1em;">REP 7 / SET 3</div>
       </div>
     </div>
@@ -4763,12 +4770,13 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         Calories <strong>12 kcal</strong>
       </div>
       <div style="font-family:'Barlow Condensed';font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 75%, transparent);">
-        AR-VISION v2.4 · ACTIVE
+        AR-VISION · CONCEPT PREVIEW
       </div>
     </div>
   </div>
 
-  <button class="btn-primary" style="margin-top:32px;" data-go="https://buy.stripe.com/14A4grcv6cFZg6F3eA7EQ04">Preorder Now — Join the Revolution</button>
+  <button class="btn-primary" style="margin-top:32px;" data-go="https://buy.stripe.com/14A4grcv6cFZg6F3eA7EQ04">Reserve Yours — $100, Refundable</button>
+<p class="reserve-note">A $100 reservation holds your place and is fully refundable. It isn’t the full price. We haven’t set final prices or delivery dates, and we’ll confirm both before asking you for anything more.</p>
 
   <!-- Feature cards -->
   <div class="feature-grid reveal" style="max-width:900px;width:100%;margin-top:60px;">
@@ -4778,7 +4786,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       </div>
       <div>
         <div class="feat-title">Biometric Precision</div>
-        <div class="feat-desc">Real-time data, body heat maps, and personalized reports that reveal your true strength.</div>
+        <div class="feat-desc">Log your lifts, check your form with your phone’s camera, and see how your training adds up in Myo.</div>
       </div>
     </div>
     <div class="feature-card">
@@ -4796,7 +4804,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       </div>
       <div>
         <div class="feat-title">Adaptive AI Coaching</div>
-        <div class="feat-desc">Predictive guidance that evolves with you — elite-level analytics, now available to everyone.</div>
+        <div class="feat-desc">Myo learns from your own days and shows how well its forecasts did.</div>
       </div>
     </div>
   </div>
@@ -4909,7 +4917,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   <div class="section-header reveal">
     <h2>Unlock Your Kinetic Potential with AI.</h2>
     <div class="accent-line"></div>
-    <p>Your Myokinetics Score and elite-level analytics deliver insights previously reserved for professional athletes — ensuring every workout is efficient, effective, and perfectly aligned with your progress.</p>
+    <p>Myo brings your sleep, training, food and health record together and gives you a short plan for today. It works now in your browser. Data from our machines will join it later.</p>
   </div>
 
   <div class="ai-display reveal">
@@ -4924,7 +4932,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       </div>
       <div class="ai-metric">
         <span class="ai-metric-val" id="sync">--</span>
-        <span class="ai-metric-label">Inter-Machine Harmony</span>
+        <span class="ai-metric-label">Machine Link (planned)</span>
       </div>
     </div>
 
@@ -4952,7 +4960,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <div class="ai-callout-tags">
       <div class="tag"><span class="dot"></span>Myokinetics Score</div>
       <div class="tag"><span class="dot"></span>Predictive AI Guidance</div>
-      <div class="tag"><span class="dot"></span>Inter-Machine Data Harmony</div>
+      <div class="tag"><span class="dot"></span>Machine Data (planned)</div>
     </div>
   </div>
 
@@ -4965,7 +4973,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       <div class="feat-icon" style="color:var(--cyan);font-family:'Rajdhani';font-weight:700;font-size:0.7rem;letter-spacing:0.05em;">AI</div>
       <div>
         <div class="feat-title">Adaptive AI Coaching</div>
-        <div class="feat-desc">Predictive guidance that learns and evolves with every session — your personal elite coach, always on.</div>
+        <div class="feat-desc">Guidance that learns from what you log, with every forecast scored against what happened.</div>
       </div>
     </div>
     <div class="feature-card">
@@ -4974,7 +4982,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       </div>
       <div>
         <div class="feat-title">Cloud-Synced Progress</div>
-        <div class="feat-desc">Your Myokinetics Score, analytics, and training data follow you seamlessly to every machine.</div>
+        <div class="feat-desc">Sign in and your Myo data is on your phone and your computer. Syncing with our machines is planned.</div>
       </div>
     </div>
     <div class="feature-card">
@@ -4983,7 +4991,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       </div>
       <div>
         <div class="feat-title">Elite-Level Analytics</div>
-        <div class="feat-desc">Insights once exclusive to professional athletes — now engineered for every Merakinetics member.</div>
+        <div class="feat-desc">See trends in your sleep, training load and recovery, in plain words.</div>
       </div>
     </div>
   </div>
@@ -4996,10 +5004,10 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 <!-- ══ AR GYM LAYOUT CONFIGURATOR ══ -->
 <section class="ar-config-section" id="configurator">
   <div class="ar-config-header reveal">
-    <div class="ar-config-badge">AR-Powered · Real-Time</div>
-    <h2>AR Gym Layout Configurator.</h2>
+    <div class="ar-config-badge">Interactive Demo</div>
+    <h2>Gym Layout Configurator.</h2>
     <div class="accent-line" style="background:var(--t-fg);box-shadow:0 0 8px color-mix(in srgb, var(--t-fg) 20%, transparent);"></div>
-    <p class="section-sub">Design your perfect training environment with augmented reality precision. Drag, drop, and optimize every machine placement — then export your facility blueprint.</p>
+    <p class="section-sub">Try a gym layout on screen. This is a demo with example sizes and scores. An AR view is planned.</p>
   </div>
 
   <div class="ar-configurator reveal">
@@ -5457,7 +5465,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   <div class="section-header reveal">
     <h2>The Merakinetics Arsenal.</h2>
     <div class="accent-line"></div>
-    <p>From the Iso Flow to the APS System — every piece of Merakinetics equipment is designed to integrate seamlessly into your intelligent movement ecosystem.</p>
+    <p>From the Iso Flow to the APS System — each machine starts with how the body moves. First units have no built-in electronics. Sensors and a link to Myo are planned for later models.</p>
   </div>
 
   <div class="products-grid reveal">
@@ -5491,13 +5499,13 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         <div class="product-card-name">APS Machine<br>System</div>
         <div class="product-card-tagline">Master the ultimate unilateral movement.</div>
         <ul class="product-desc-list">
-          <li><div><strong>The Vertical Apex</strong>A proprietary Hip Extension Mechanism smoothly oscillates along a shaft to perfectly mimic the natural squat movement pattern.</div></li>
-          <li><div><strong>Spatial Intelligence</strong>Integrated LiDAR and AR capture sub-millimeter motion data, providing real-time visual cues to optimize center-of-gravity tracking and adapt mechanical assistance to your exact strength curve.</div></li>
+          <li><div><strong>The Vertical Apex</strong>A proprietary Hip Extension Mechanism smoothly oscillates along a shaft to follow the natural path of a squat.</div></li>
+          <li><div><strong>Planned: Spatial Intelligence</strong>We plan to add LiDAR and AR to later models, to show balance and movement cues as you train. First units don’t include them.</div></li>
         </ul>
         <div class="product-specs">
-          <span class="spec-pill">LiDAR + AR</span>
+          <span class="spec-pill">LiDAR + AR Planned</span>
           <span class="spec-pill">Hip Extension Mechanism</span>
-          <span class="spec-pill">Strength Curve Adapt</span>
+          <span class="spec-pill">Assisted Pistol Squat</span>
         </div>
         <div class="product-cta">Explore System</div>
       </div>
@@ -5513,12 +5521,12 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         <div class="product-card-tagline">Eliminate energy leaks. Maximize rotational torque.</div>
         <ul class="product-desc-list">
           <li><div><strong>The Axis of Power</strong>Total center-axis stabilization isolates the thoracic core for pure rotational training — no compensation, no energy leak.</div></li>
-          <li><div><strong>Modular Brilliance</strong>Seamlessly shares the same software, LiDAR, and AR motion capture backbone as the APS Machine, creating a unified biomechanical data stream.</div></li>
+          <li><div><strong>Planned: Shared Sensing</strong>We plan for the ISO Flow and the APS Machine to share the same software and motion sensing. First units don’t include them.</div></li>
         </ul>
         <div class="product-specs">
           <span class="spec-pill">Thoracic Isolation</span>
-          <span class="spec-pill">Unified LiDAR</span>
-          <span class="spec-pill">AR Motion Capture</span>
+          <span class="spec-pill">Rotational Training</span>
+          <span class="spec-pill">Motion Sensing Planned</span>
         </div>
         <div class="product-cta">Explore System</div>
       </div>
@@ -5527,7 +5535,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   </div>
 
   <div style="text-align:center;margin:40px 0 0;">
-    <button class="btn-primary" style="opacity:1;animation:none;" data-go="https://buy.stripe.com/14A4grcv6cFZg6F3eA7EQ04">Preorder Now — Secure Your Place</button>
+    <button class="btn-primary" style="opacity:1;animation:none;" data-go="https://buy.stripe.com/14A4grcv6cFZg6F3eA7EQ04">Reserve Your Place — $100, Refundable</button>
+<p class="reserve-note">A $100 reservation holds your place and is fully refundable. It isn’t the full price. We haven’t set final prices or delivery dates, and we’ll confirm both before asking you for anything more.</p>
   </div>
 </section>
 
@@ -5540,7 +5549,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <div class="app-hero-text">
       <div class="app-hero-badge">Software Ecosystem</div>
       <h2 class="app-hero-title">The Myokinetics<br><span>OS.</span></h2>
-      <p class="app-hero-desc">One unified platform connecting every machine, every rep, and every data point into a single intelligent biomechanical ecosystem. Your training intelligence — in your pocket, on your display, and inside every Merakinetics machine.</p>
+      <p class="app-hero-desc">Myo runs on the Myokinetics OS. Today it works in your browser, on any phone or computer. Next come the phone apps, then a link to our machines.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
         <button class="app-btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website#start" data-myo-start>Plan your first week</button>
         <button class="app-btn-secondary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/" data-myo-app>Open the Myo App</button>
@@ -5552,8 +5561,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <div class="app-mockup reveal">
       <div class="app-mockup-header">
         <div>
-          <div class="app-mockup-title">Today's Session · ISO Flow</div>
-          <div style="font-size:0.65rem;color:var(--t-muted);font-family:'Barlow',sans-serif;margin-top:2px;">Tuesday · Thoracic Rotation Protocol</div>
+          <div class="app-mockup-title">Concept Screen · ISO Flow</div>
+          <div style="font-size:0.65rem;color:var(--t-muted);font-family:'Barlow',sans-serif;margin-top:2px;">Example numbers, not a live reading</div>
         </div>
         <div style="text-align:right;">
           <div class="app-mockup-score">94<div class="app-mockup-score" style="font-size:0.9rem;display:inline;color:var(--t-vio-2);">/100</div></div>
@@ -5571,7 +5580,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <div class="app-stat-val">96<span style="font-size:0.65rem;color:var(--t-muted);">%</span></div>
         </div>
         <div class="app-stat-box">
-          <div class="app-stat-label">LiDAR Points</div>
+          <div class="app-stat-label">Motion Points</div>
           <div class="app-stat-val">2.4<span style="font-size:0.65rem;color:var(--t-muted);">M/s</span></div>
         </div>
       </div>
@@ -5583,7 +5592,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       </div>
 
       <div style="margin:10px 0 8px;">
-        <div class="app-progress-label" style="margin-bottom:4px;"><span>AI Coaching Accuracy</span><span style="color:var(--t-accent-2);">99.1%</span></div>
+        <div class="app-progress-label" style="margin-bottom:4px;"><span>Session Progress</span><span style="color:var(--t-accent-2);">Example</span></div>
         <div class="app-progress-bar"><div class="app-progress-fill" style="width:99%;animation-delay:0.3s;"></div></div>
         <div class="app-progress-label"><span>Last Session</span><span>Current</span></div>
       </div>
@@ -5607,12 +5616,12 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
         </svg>
       </div>
-      <div class="app-feature-title">Unified Biomechanical Data Stream</div>
-      <div class="app-feature-desc">Every Merakinetics machine — ISO Flow, APS, Dumbbell Hangers — feeds real-time LiDAR, AR motion capture, and force data into a single unified platform. No silos. One continuous intelligence layer across your entire facility.</div>
+      <div class="app-feature-title">Machine Data in One Place (Planned)</div>
+      <div class="app-feature-desc">We plan for our machines to send load, reps and motion data to Myo, so a gym can see everything in one place. First units don’t include this.</div>
       <div class="app-feature-tags">
-        <span class="app-tag">LiDAR Fusion</span>
-        <span class="app-tag">Cross-Machine Sync</span>
-        <span class="app-tag">Real-Time</span>
+        <span class="app-tag">Planned</span>
+        <span class="app-tag">Machine Link</span>
+        <span class="app-tag">Not in First Units</span>
       </div>
     </div>
 
@@ -5624,10 +5633,10 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </svg>
       </div>
       <div class="app-feature-title">Adaptive AI Coaching Engine</div>
-      <div class="app-feature-desc">The Myokinetics AI doesn't follow a script — it learns. Every session refines your personal strength curve model, adjusting resistance, tempo cues, and recovery protocols to your exact physiological state in real time.</div>
+      <div class="app-feature-desc">Myo learns from the days and sessions you log, and suggests what to do next. Adjusting a machine’s resistance automatically is planned, not available yet.</div>
       <div class="app-feature-tags">
-        <span class="app-tag">Neural Adaptation</span>
-        <span class="app-tag">Strength Curve Model</span>
+        <span class="app-tag">Learns From Your Logs</span>
+        <span class="app-tag">Scored Forecasts</span>
         <span class="app-tag">Auto-Periodization</span>
       </div>
     </div>
@@ -5639,11 +5648,11 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <path d="M1 6l11 7L23 6"/><rect x="1" y="4" width="22" height="16" rx="2"/>
         </svg>
       </div>
-      <div class="app-feature-title">AR Correctional Feedback</div>
-      <div class="app-feature-desc">Real-time augmented reality overlays projected onto your movement — joint angle corrections, center-of-gravity cues, and bilateral symmetry warnings delivered the moment your form deviates, not after the set.</div>
+      <div class="app-feature-title">Form Feedback</div>
+      <div class="app-feature-desc">Today, Myo can check your form with your phone’s camera. Overlays projected onto your movement through an AR headset are planned.</div>
       <div class="app-feature-tags">
-        <span class="app-tag">Joint Angle AR</span>
-        <span class="app-tag">Live Corrections</span>
+        <span class="app-tag">Phone Camera Today</span>
+        <span class="app-tag">AR Planned</span>
         <span class="app-tag">Symmetry Tracking</span>
       </div>
     </div>
@@ -5656,10 +5665,10 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </svg>
       </div>
       <div class="app-feature-title">Myokinetics Score & Elite Analytics</div>
-      <div class="app-feature-desc">Your Myokinetics Score is a living metric — a composite of torque output, bilateral balance, ROM progression, tempo consistency, and recovery efficiency. The same analytics infrastructure used by professional sports organizations, now available to every member.</div>
+      <div class="app-feature-desc">One score that sums up what you’ve logged, such as sleep, training and lab results. Torque, balance and range-of-motion data from our machines are planned.</div>
       <div class="app-feature-tags">
         <span class="app-tag">Composite Scoring</span>
-        <span class="app-tag">Pro-Grade Analytics</span>
+        <span class="app-tag">Plain Words</span>
         <span class="app-tag">ROM Tracking</span>
       </div>
     </div>
@@ -5672,11 +5681,11 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </svg>
       </div>
       <div class="app-feature-title">Mobile + Machine Display Sync</div>
-      <div class="app-feature-desc">Myo runs today in the browser on any phone or computer. Native iOS and Android apps are on the way, and Myo is being built into every machine's display — so you'll be able to start a session on your phone, continue on the machine and review it on an AR headset. Your data goes where you go.</div>
+      <div class="app-feature-desc">Myo runs today in the browser on any phone or computer. Native iOS and Android apps are on the way, and showing Myo on a machine’s display or an AR headset is planned for later.</div>
       <div class="app-feature-tags">
         <span class="app-tag">Browser · Today</span>
         <span class="app-tag">iOS &amp; Android · Soon</span>
-        <span class="app-tag">Machine &amp; AR · Soon</span>
+        <span class="app-tag">Machine & AR · Planned</span>
       </div>
     </div>
 
@@ -5688,10 +5697,10 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </svg>
       </div>
       <div class="app-feature-title">Facility & Coaching Dashboard</div>
-      <div class="app-feature-desc">Gym operators and coaches get a live facility overview — machine utilization, member session data, injury risk flags, and AI-generated programming recommendations. Scale your coaching intelligence across every athlete in your facility simultaneously.</div>
+      <div class="app-feature-desc">Trainers and facilities can track clients, sessions, safety screens and bookings in Myo today. Live data from machines is planned.</div>
       <div class="app-feature-tags">
         <span class="app-tag">Facility Overview</span>
-        <span class="app-tag">Injury Risk AI</span>
+        <span class="app-tag">Safety Screens</span>
         <span class="app-tag">Coach Dashboard</span>
       </div>
     </div>
@@ -5728,7 +5737,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <div class="app-sub-icon">🕐</div>
           <div>
             <div class="app-sub-title">Nutrient Timing Windows</div>
-            <div class="app-sub-desc">Pre, intra, and post-workout nutrition windows synced to your training schedule and LiDAR-measured exertion data.</div>
+            <div class="app-sub-desc">Ideas for eating before and after training, based on your schedule.</div>
           </div>
         </div>
         <div class="app-sub-item">
@@ -5758,10 +5767,10 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </svg>
       </div>
       <div class="app-feature-title">Intelligent Training Programs</div>
-      <div class="app-feature-desc">AI-generated, biomechanically validated training programs built around your exact strength curves, movement asymmetries, and performance goals. Each program auto-adapts week to week using your live Myokinetics data — no two athletes train the same way.</div>
+      <div class="app-feature-desc">Training plans built from your goals and what you log, adjusted week to week. Plans that use machine sensor data are planned.</div>
       <div class="app-feature-tags">
         <span class="app-tag">Auto-Periodization</span>
-        <span class="app-tag">Strength Curve Maps</span>
+        <span class="app-tag">Workout Log</span>
         <span class="app-tag">Asymmetry Correction</span>
         <span class="app-tag">Goal-Based Splits</span>
       </div>
@@ -5772,14 +5781,14 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <div class="app-sub-icon">🧠</div>
           <div>
             <div class="app-sub-title">Biomechanical Program Builder</div>
-            <div class="app-sub-desc">Programs designed around your LiDAR-mapped movement profile — addressing your specific mobility limitations, dominant patterns, and injury history.</div>
+            <div class="app-sub-desc">Programs that take your goals, equipment and recorded limits into account.</div>
           </div>
         </div>
         <div class="app-sub-item">
           <div class="app-sub-icon">📈</div>
           <div>
             <div class="app-sub-title">Progressive Overload AI</div>
-            <div class="app-sub-desc">Load, volume, and intensity auto-progressions driven by real output data — not arbitrary percentage increases. The machine knows when you're ready.</div>
+            <div class="app-sub-desc">Next-session loads suggested from the sets, reps and effort you log.</div>
           </div>
         </div>
         <div class="app-sub-item">
@@ -5823,7 +5832,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   <div class="section-header reveal">
     <h2>Next-Gen vs. Traditional.</h2>
     <div class="accent-line"></div>
-    <p>Every dimension of traditional gym equipment has been reimagined. Here's the intelligence gap between what exists today and the Merakinetics Biomechanical Intelligence Ecosystem.</p>
+    <p>What we’re building toward, compared with standard gym equipment. Items marked “planned” aren’t in first units.</p>
   </div>
 
   <div class="comparison-layout reveal">
@@ -5863,7 +5872,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a9ccc" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <div class="comp-cell mk-cell">
-          <div class="comp-mk-text">AR correctional overlays flag form deviation in real time — before injury occurs</div>
+          <div class="comp-mk-text">Phone-camera form checks in Myo today. AR overlays planned</div>
         </div>
       </div>
 
@@ -5881,7 +5890,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </div>
         <div class="comp-cell mk-cell">
           <div class="comp-category">Myokinetics OS</div>
-          <div class="comp-mk-text">Sub-millimeter LiDAR + AR captures 2.4M data points per second — continuous live biomechanical stream</div>
+          <div class="comp-mk-text">Logs, wearables and phone sensors in one app today. Machine sensors planned</div>
         </div>
       </div>
       <div class="comparison-row">
@@ -5892,7 +5901,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a9ccc" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <div class="comp-cell mk-cell">
-          <div class="comp-mk-text">Unified biomechanical data stream across all MK machines — ISO Flow, APS &amp; Hangers share one intelligence layer</div>
+          <div class="comp-mk-text">Planned: ISO Flow and the APS Machine share data through Myo</div>
         </div>
       </div>
 
@@ -5910,7 +5919,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </div>
         <div class="comp-cell mk-cell">
           <div class="comp-category">Hip Extension Mechanism</div>
-          <div class="comp-mk-text">Proprietary shaft oscillation perfectly mimics natural squat arc — adapts mechanical assistance to your exact strength curve</div>
+          <div class="comp-mk-text">Our own hip mechanism, designed to follow the natural path of a squat</div>
         </div>
       </div>
       <div class="comparison-row">
@@ -5921,7 +5930,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a9ccc" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <div class="comp-cell mk-cell">
-          <div class="comp-mk-text">Integrated LiDAR + AR delivers real-time CoG tracking and visual cues directly in your field of vision</div>
+          <div class="comp-mk-text">Planned: balance tracking and visual cues through LiDAR and AR</div>
         </div>
       </div>
 
@@ -5939,7 +5948,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </div>
         <div class="comp-cell mk-cell">
           <div class="comp-category">Axis of Power</div>
-          <div class="comp-mk-text">Total center-axis stabilization isolates the thoracic core — pure rotational torque output mapped in real time</div>
+          <div class="comp-mk-text">Center-axis design built for rotational core training. Torque measurement planned</div>
         </div>
       </div>
       <div class="comparison-row">
@@ -5950,7 +5959,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a9ccc" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <div class="comp-cell mk-cell">
-          <div class="comp-mk-text">Shares APS LiDAR + AR backbone — unified motion capture across all machines for one complete biomechanical profile</div>
+          <div class="comp-mk-text">Planned: the same motion sensing as the APS Machine</div>
         </div>
       </div>
 
@@ -5968,7 +5977,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         </div>
         <div class="comp-cell mk-cell">
           <div class="comp-category">Adaptive AI Engine</div>
-          <div class="comp-mk-text">LiDAR-mapped strength curves drive fully personalized auto-periodized programs that evolve with every session</div>
+          <div class="comp-mk-text">Plans built from what you log, adjusted each week. Machine data planned</div>
         </div>
       </div>
       <div class="comparison-row">
@@ -5979,22 +5988,22 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a9ccc" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <div class="comp-cell mk-cell">
-          <div class="comp-mk-text">Myokinetics Score delivers pro-grade analytics to every member — the same infrastructure used by professional organizations</div>
+          <div class="comp-mk-text">Myo gives every member one score and a plain-language plan</div>
         </div>
       </div>
 
       <!-- Summary scores -->
       <div class="comparison-scores">
         <div class="comp-score-box">
-          <span class="comp-score-val" style="color:var(--t-muted);">0%</span>
-          <span class="comp-score-label">Real-Time Intelligence</span>
+          <span class="comp-score-val" style="color:var(--t-muted);">Manual</span>
+          <span class="comp-score-label">Tracking</span>
         </div>
         <div style="background:color-mix(in srgb, var(--t-line) 33%, var(--t-bg));border-top:1px solid color-mix(in srgb, var(--t-line) 49%, var(--t-bg));border-bottom:1px solid color-mix(in srgb, var(--t-line) 49%, var(--t-bg));display:flex;align-items:center;justify-content:center;">
           <span style="font-family:'Rajdhani';font-size:0.6rem;color:var(--t-muted);letter-spacing:0.1em;">GAP</span>
         </div>
         <div class="comp-score-box mk-score">
-          <span class="comp-score-val" style="color:var(--t-accent-2);">100%</span>
-          <span class="comp-score-label">Unified Intelligence Layer</span>
+          <span class="comp-score-val" style="color:var(--t-accent-2);">Myo</span>
+          <span class="comp-score-label">One Place for Your Data</span>
         </div>
       </div>
 
@@ -6002,15 +6011,15 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       <div class="ecosystem-bar">
         <div style="flex:1;">
           <div class="ecosystem-bar-title">Unified Myokinetics Profile</div>
-          <div class="ecosystem-bar-desc">Real-time symmetry tracking · Live biometric feedback · Predictive AI guidance · Inter-machine data harmony. Every machine. One profile. Zero gaps.</div>
+          <div class="ecosystem-bar-desc">One profile in Myo for what you log today. Symmetry tracking, sensor feedback and machine data are planned.</div>
         </div>
         <div class="ecosystem-stat">
-          <span class="ecosystem-stat-val">2.4M</span>
-          <span class="ecosystem-stat-label">Data pts/sec</span>
+          <span class="ecosystem-stat-val">1</span>
+<span class="ecosystem-stat-label">App today</span>
         </div>
         <div class="ecosystem-stat">
-          <span class="ecosystem-stat-val">&lt;5ms</span>
-          <span class="ecosystem-stat-label">AR Latency</span>
+          <span class="ecosystem-stat-val">3</span>
+<span class="ecosystem-stat-label">Machines</span>
         </div>
         <div class="ecosystem-stat">
           <span class="ecosystem-stat-val">∞</span>
@@ -6054,43 +6063,35 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <div class="roadmap-phase">
       <div class="roadmap-item launched">
         <div class="roadmap-date">
-          <span class="roadmap-date-val">2024</span>
-          <span class="roadmap-date-label">Launched</span>
+          <span class="roadmap-date-val">Now</span>
+          <span class="roadmap-date-label">Open</span>
         </div>
         <div>
           <div class="roadmap-card">
             <div class="roadmap-card-header">
               <div class="roadmap-card-title">Founding Arsenal — ISO Flow, APS Machine &amp; Dumbbell Hangers</div>
-              <span class="roadmap-status-badge badge-launched">Live</span>
+              <span class="roadmap-status-badge badge-launched">Reservations Open</span>
             </div>
-            <div class="roadmap-card-desc">The first three Merakinetics machines ship with full LiDAR + AR motion capture integration, biometric symmetry tracking, and unified Myokinetics OS connectivity. The ecosystem foundation is set.</div>
+            <div class="roadmap-card-desc">All three are open for $100 refundable reservations. The ISO Flow and APS Machine are prototypes, with lab testing and certification still to come. First units have no built-in electronics. LiDAR, AR and a link to Myo are planned for later models.</div>
             <div class="roadmap-card-tags">
               <span class="roadmap-tag">ISO Flow</span>
               <span class="roadmap-tag">APS Machine</span>
               <span class="roadmap-tag">Dumbbell Hangers</span>
-              <span class="roadmap-tag">LiDAR Integration</span>
+              <span class="roadmap-tag">Sensors Planned</span>
               <span class="roadmap-tag">Myokinetics OS</span>
-            </div>
-            <div class="roadmap-progress">
-              <div class="roadmap-progress-header"><span>Development</span><span>100%</span></div>
-              <div class="roadmap-bar-track"><div class="roadmap-bar-fill" style="width:100%;"></div></div>
             </div>
           </div>
           <div class="roadmap-card">
             <div class="roadmap-card-header">
               <div class="roadmap-card-title">Myokinetics OS — Core Platform</div>
-              <span class="roadmap-status-badge badge-launched">Live</span>
+              <span class="roadmap-status-badge badge-launched">Beta</span>
             </div>
-            <div class="roadmap-card-desc">Mobile app (iOS &amp; Android), machine display sync, Myokinetics Score, adaptive AI coaching, AR correctional feedback, facility dashboard, and nutrition + training program engines.</div>
+            <div class="roadmap-card-desc">Myo is in beta and works in the browser today, with a daily plan, training and food logs, a coach and phone-camera form checks. The iOS and Android apps, machine sync and AR feedback are on the way.</div>
             <div class="roadmap-card-tags">
-              <span class="roadmap-tag">iOS &amp; Android</span>
+              <span class="roadmap-tag">Browser Beta</span>
               <span class="roadmap-tag">AI Coaching</span>
               <span class="roadmap-tag">Nutrition Engine</span>
               <span class="roadmap-tag">Training Programs</span>
-            </div>
-            <div class="roadmap-progress">
-              <div class="roadmap-progress-header"><span>Development</span><span>100%</span></div>
-              <div class="roadmap-bar-track"><div class="roadmap-bar-fill" style="width:100%;animation-delay:0.2s;"></div></div>
             </div>
           </div>
         </div>
@@ -6101,19 +6102,19 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <div class="roadmap-phase">
       <div class="roadmap-item soon">
         <div class="roadmap-date">
-          <span class="roadmap-date-val">Q2 2025</span>
-          <span class="roadmap-date-label">Coming Soon</span>
+          <span class="roadmap-date-val">Next</span>
+          <span class="roadmap-date-label">No date yet</span>
         </div>
         <div>
           <div class="roadmap-card">
             <div class="roadmap-card-header">
               <div class="roadmap-card-title">MK AR Headset — Fully Integrated Training Visor</div>
-              <span class="roadmap-status-badge badge-soon">Coming Soon</span>
+              <span class="roadmap-status-badge badge-soon">Concept</span>
             </div>
-            <div class="roadmap-card-desc">The Merakinetics AR Headset projects real-time joint angle corrections, center-of-gravity markers, and bilateral symmetry overlays directly onto your field of vision during training. Sub-5ms latency. Zero disruption to your natural movement.</div>
+            <div class="roadmap-card-desc">A headset designed to show joint angles, balance markers and symmetry cues while you train. This is a concept in development, with no release date yet.</div>
             <div class="roadmap-card-tags">
               <span class="roadmap-tag">AR Overlay</span>
-              <span class="roadmap-tag">Sub-5ms Latency</span>
+              <span class="roadmap-tag">Concept</span>
               <span class="roadmap-tag">Joint Angle HUD</span>
               <span class="roadmap-tag">CoG Tracking</span>
             </div>
@@ -6147,8 +6148,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     <div class="roadmap-phase">
       <div class="roadmap-item">
         <div class="roadmap-date">
-          <span class="roadmap-date-val">Q4 2025</span>
-          <span class="roadmap-date-label">In Development</span>
+          <span class="roadmap-date-val">Later</span>
+          <span class="roadmap-date-label">No date yet</span>
         </div>
         <div>
           <div class="roadmap-card">
@@ -6451,7 +6452,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         <a href="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website" target="_blank" rel="noopener" class="footer-col-link" data-myo-start>Plan Your First Week</a>
         <a href="#software" class="footer-col-link">Training Programs</a>
         <a href="#software" class="footer-col-link">Nutrition Engine</a>
-        <a href="#configurator" class="footer-col-link">AR Configurator</a>
+        <a href="#configurator" class="footer-col-link">Layout Configurator</a>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Support</div>
@@ -6594,7 +6595,7 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     if (!button) return;
 
     const label = button.textContent.trim();
-    if (label.includes('Preorder')) {
+    if (/Preorder|Reserve/.test(label)) {
       window.mkTrack?.('preorder_intent_clicked');
     } else if (label.includes('Facility Planning Kit')) {
       window.mkTrack?.('facility_planning_kit_requested');
