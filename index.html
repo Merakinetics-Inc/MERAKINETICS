@@ -360,72 +360,13 @@
     line-height: 1.7;
   }
 
-  /* ── ECOSYSTEM SECTION ── */
-  .ecosystem {
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 80%, color-mix(in srgb, var(--t-bg) 70%, transparent) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 40% at 20% 30%, color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 3%, transparent) 0%, transparent 50%),
-      linear-gradient(180deg, color-mix(in srgb, var(--t-line) 8%, var(--t-bg)) 0%, color-mix(in srgb, var(--t-line) 12%, var(--t-bg)) 50%, color-mix(in srgb, var(--t-line) 8%, var(--t-bg)) 100%);
-  }
 
-  .product-showcase {
-    display: flex;
-    justify-content: center; align-items: flex-end;
-    gap: 24px;
-    height: 340px;
-    margin: 40px 0;
-    position: relative;
-  }
 
-  .product-item {
-    position: relative;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: flex-end;
-    border: 1px solid var(--border);
-    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 4%, transparent) 0%, rgba(0,0,0,0) 100%);
-    transition: all 0.3s;
-    cursor: default;
-  }
 
-  .product-item:hover {
-    border-color: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 50%, transparent);
-    transform: translateY(-8px);
-    box-shadow: 0 20px 60px color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 10%, transparent);
-  }
 
-  .product-item-tall { width: 140px; height: 280px; }
-  .product-item-mid  { width: 200px; height: 320px; }
-  .product-item-wide { width: 180px; height: 260px; }
-  .product-item-sm   { width: 120px; height: 220px; }
 
-  .product-visual {
-    width: 75%; flex: 1;
-    display: flex; align-items: center; justify-content: center;
-    position: relative;
-  }
 
-  .product-bar {
-    position: absolute;
-    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 15%, transparent), color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 3%, transparent));
-    border-left: 2px solid color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 40%, transparent);
-    border-right: 2px solid color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 40%, transparent);
-    border-top: 2px solid color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 60%, transparent);
-  }
 
-  .product-label-top {
-    position: absolute; top: -30px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.6rem; letter-spacing: 0.12em;
-    text-transform: uppercase; color: var(--grey);
-    white-space: nowrap;
-    display: flex; align-items: center; gap: 4px;
-  }
-
-  .product-label-top::after {
-    content: '';
-    display: block; width: 20px; height: 1px;
-    background: var(--grey);
-  }
 
   /* Weights visualization */
   .weights {
@@ -678,7 +619,6 @@
     section { padding: 80px 20px 60px; }
     .feature-grid { grid-template-columns: 1fr; }
     .ai-metrics { grid-template-columns: 1fr; }
-    .product-showcase { flex-wrap: wrap; height: auto; }
     footer { flex-direction: column; gap: 16px; text-align: center; }
   }
 
@@ -1565,26 +1505,6 @@
   .feature-card:hover { background: color-mix(in srgb, var(--t-line) 33%, var(--t-bg)) !important; border-top-color: color-mix(in srgb, var(--t-fg) 70%, var(--t-muted)) !important; }
   .feat-title { color: var(--t-fg) !important; }
 
-  /* Ecosystem section */
-  .ecosystem {
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 80%, color-mix(in srgb, var(--t-warn) 8%, transparent) 0%, transparent 65%),
-      radial-gradient(ellipse 50% 40% at 10% 20%, color-mix(in srgb, color-mix(in srgb, var(--t-muted) 43%, var(--t-line)) 10%, transparent) 0%, transparent 55%),
-      linear-gradient(180deg, color-mix(in srgb, var(--t-line) 2%, var(--t-bg)) 0%, color-mix(in srgb, var(--t-line) 8%, var(--t-bg)) 50%, color-mix(in srgb, var(--t-line) 2%, var(--t-bg)) 100%) !important;
-  }
-
-  /* Product items in ecosystem */
-  .product-item { border-color: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 18%, transparent) !important; }
-  .product-item:hover {
-    border-color: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 60%, transparent) !important;
-    box-shadow: 0 20px 60px color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 12%, transparent) !important;
-  }
-  .product-bar {
-    background: linear-gradient(180deg, color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 18%, transparent), color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 3%, transparent)) !important;
-    border-left-color: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 50%, transparent) !important;
-    border-right-color: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 50%, transparent) !important;
-    border-top-color: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 70%, transparent) !important;
-  }
   .weight-disc { border-color: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 35%, transparent) !important; background: color-mix(in srgb, color-mix(in srgb, var(--t-fg) 24%, var(--t-muted)) 7%, transparent) !important; }
 
   /* AI section */
@@ -1859,16 +1779,6 @@
   .machine-center { border-color: color-mix(in srgb, var(--t-accent-2) 55%, transparent) !important; }
   .callout::before { background: var(--t-accent-2) !important; box-shadow: 0 0 8px var(--t-accent-2) !important; }
 
-  /* Ecosystem */
-  .ecosystem {
-    background:
-      radial-gradient(ellipse 70% 60% at 50% 80%, color-mix(in srgb, var(--t-warn) 8%, transparent) 0%, transparent 65%),
-      radial-gradient(ellipse 50% 40% at 10% 20%, color-mix(in srgb, var(--t-vio) 10%, transparent) 0%, transparent 55%),
-      linear-gradient(180deg, color-mix(in srgb, var(--t-line) 3%, var(--t-bg)) 0%, color-mix(in srgb, var(--t-line) 8%, var(--t-bg)) 50%, color-mix(in srgb, var(--t-line) 3%, var(--t-bg)) 100%) !important;
-  }
-  .product-item { border-color: color-mix(in srgb, var(--t-accent-2) 18%, transparent) !important; }
-  .product-item:hover { border-color: color-mix(in srgb, var(--t-accent-2) 60%, transparent) !important; box-shadow: 0 20px 60px color-mix(in srgb, var(--t-accent-2) 12%, transparent) !important; }
-  .product-bar { background: linear-gradient(180deg, color-mix(in srgb, var(--t-accent-2) 18%, transparent), color-mix(in srgb, var(--t-accent-2) 3%, transparent)) !important; border-color: color-mix(in srgb, var(--t-accent-2) 50%, transparent) !important; }
   .weight-disc { border-color: color-mix(in srgb, var(--t-accent-2) 35%, transparent) !important; background: color-mix(in srgb, var(--t-accent-2) 7%, transparent) !important; }
 
   /* AI section */
@@ -3585,15 +3495,6 @@
   .machine-screen { border-color: color-mix(in srgb, var(--t-accent) 40%, transparent) !important; background: color-mix(in srgb, var(--t-accent) 4%, transparent) !important; }
   .callout::before { background: var(--t-accent) !important; box-shadow: 0 0 8px var(--t-accent) !important; }
 
-  /* ── ECOSYSTEM SECTION ── */
-  .ecosystem {
-    background:
-      radial-gradient(ellipse 70% 55% at 50% 80%, color-mix(in srgb, var(--t-accent) 7%, transparent) 0%, transparent 65%),
-      linear-gradient(180deg, color-mix(in srgb, var(--t-line) 3%, var(--t-bg)) 0%, color-mix(in srgb, var(--t-line) 12%, var(--t-bg)) 50%, color-mix(in srgb, var(--t-line) 3%, var(--t-bg)) 100%) !important;
-  }
-  .product-item { border-color: color-mix(in srgb, var(--t-accent) 20%, transparent) !important; background: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 6%, transparent), rgba(0,0,0,0)) !important; }
-  .product-item:hover { border-color: color-mix(in srgb, var(--t-accent) 70%, transparent) !important; box-shadow: 0 20px 60px color-mix(in srgb, var(--t-accent) 14%, transparent) !important; }
-  .product-bar { background: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 20%, transparent), color-mix(in srgb, var(--t-accent) 3%, transparent)) !important; border-color: color-mix(in srgb, var(--t-accent) 55%, transparent) !important; }
   .weight-disc { border-color: color-mix(in srgb, var(--t-accent) 35%, transparent) !important; background: color-mix(in srgb, var(--t-accent) 7%, transparent) !important; }
 
   /* ── AI SECTION ── */
@@ -3970,15 +3871,6 @@
   .machine-screen { border-color: color-mix(in srgb, var(--t-accent) 38%, transparent) !important; background: color-mix(in srgb, var(--t-accent) 4%, transparent) !important; }
   .callout::before { background: var(--t-accent) !important; box-shadow: 0 0 10px color-mix(in srgb, var(--t-accent) 80%, transparent) !important; }
 
-  /* ── ECOSYSTEM ── */
-  .ecosystem {
-    background:
-      radial-gradient(ellipse 70% 55% at 50% 80%, color-mix(in srgb, var(--t-accent) 6.5%, transparent) 0%, transparent 65%),
-      linear-gradient(180deg, color-mix(in srgb, var(--t-line) 3%, var(--t-bg)) 0%, color-mix(in srgb, var(--t-line) 8%, var(--t-bg)) 50%, color-mix(in srgb, var(--t-line) 3%, var(--t-bg)) 100%) !important;
-  }
-  .product-item { border-color: color-mix(in srgb, var(--t-accent) 18%, transparent) !important; background: color-mix(in srgb, var(--t-accent) 4%, transparent) !important; }
-  .product-item:hover { border-color: color-mix(in srgb, var(--t-accent) 70%, transparent) !important; box-shadow: 0 20px 60px color-mix(in srgb, var(--t-accent) 12%, transparent) !important; transform: translateY(-8px); }
-  .product-bar { background: linear-gradient(180deg, color-mix(in srgb, var(--t-accent) 18%, transparent), color-mix(in srgb, var(--t-accent) 2%, transparent)) !important; border-color: color-mix(in srgb, var(--t-accent) 50%, transparent) !important; }
   .weight-disc { border-color: color-mix(in srgb, var(--t-accent) 32%, transparent) !important; background: color-mix(in srgb, var(--t-accent) 7%, transparent) !important; }
 
   /* ── AI SECTION ── */
@@ -4319,6 +4211,58 @@ nav .mk-mode-btn + .mk-look-btn { margin-left: 6px; }
 .products-section .product-card-info { position: static !important; flex: 1; padding: 22px 24px 26px; }
 .products-section .product-desc-list, .products-section .product-specs, .products-section .product-cta { opacity: 1 !important; transform: none !important; }
 .reserve-note { max-width: 560px; margin: 14px auto 0; padding: 0 20px; text-align: center; font-size: 16px; line-height: 1.5; color: var(--t-muted); }
+/* menu links: keep the section heading clear of the two menu bars on phones and tablets */
+@media (max-width: 900px) { section[id]:not(#top) { scroll-margin-top: 36px; } }
+/* how it works: each row reads problem, solution, technology */
+.how, .upd { background: linear-gradient(180deg, color-mix(in srgb, var(--t-line) 3%, var(--t-bg)), color-mix(in srgb, var(--t-line) 12%, var(--t-bg)) 50%, color-mix(in srgb, var(--t-line) 3%, var(--t-bg))); }
+.how-steps, .how-list li { display: grid; grid-template-columns: 1fr 1.15fr 1.15fr; }
+.how-steps, .how-list, .how-end { width: 100%; max-width: 1120px; margin: 0 auto; }
+.how-steps { padding: 0 1px 14px; }
+.how-steps div { display: flex; align-items: center; gap: 12px; padding: 0 26px; font: 700 20px 'Barlow Condensed', sans-serif; letter-spacing: .04em; color: var(--t-fg); }
+.how-steps b { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--t-accent); color: var(--t-accent); font-size: 18px; letter-spacing: 0; }
+.how-steps div:not(:last-child)::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--t-accent) 60%, transparent), transparent); }
+.how-list { list-style: none; padding: 0; display: grid; gap: 14px; }
+.how-list li { border: 1px solid color-mix(in srgb, var(--t-line) 80%, transparent); border-radius: 14px; overflow: hidden; background: color-mix(in srgb, var(--t-line) 14%, var(--t-bg)); }
+.how-list li > div { padding: 24px 26px; }
+.how-list h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.how-list p { margin: 0; font-size: 17px; line-height: 1.5; color: color-mix(in srgb, var(--t-fg) 55%, var(--t-muted)); }
+.how-list p + p { margin-top: 12px; }
+.how-s { background: color-mix(in srgb, var(--t-accent) 9%, transparent); }
+.how-list .how-s p { color: color-mix(in srgb, var(--t-fg) 85%, var(--t-muted)); }
+.how-s strong { display: block; margin-bottom: 4px; font: 700 23px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .03em; color: var(--t-fg); }
+.how-now, .how-later { display: block; font-size: 14.5px; font-weight: 600; color: var(--t-ok); }
+.how-later { color: var(--t-warn); }
+.how-end { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding-top: 34px; }
+.how-end .btn-primary { opacity: 1; animation: none; }
+/* industry updates */
+.upd-box { width: 100%; max-width: 860px; margin: 0 auto; }
+.upd-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
+.upd-pick[hidden] { display: none; }
+.upd-pick button { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--t-fg) 22%, transparent); background: none; color: color-mix(in srgb, var(--t-fg) 55%, var(--t-muted)); font: 500 15.5px 'Barlow', sans-serif; cursor: pointer; }
+.upd-pick button:hover { border-color: var(--t-accent); color: var(--t-fg); }
+.upd-pick button[aria-pressed="true"] { border-color: var(--t-accent); background: color-mix(in srgb, var(--t-accent) 16%, transparent); color: var(--t-fg); }
+.upd-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--t-line) 80%, transparent); }
+.upd-list li { border-bottom: 1px solid color-mix(in srgb, var(--t-line) 80%, transparent); }
+.upd-list a { display: grid; grid-template-columns: 142px 1fr; gap: 4px 20px; align-items: baseline; padding: 18px 12px; text-decoration: none; color: var(--t-fg); }
+.upd-list a:hover { background: color-mix(in srgb, var(--t-accent) 8%, transparent); }
+.upd-list a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.upd-list time, .upd-list small { font-size: 15px; color: var(--t-muted); font-variant-numeric: tabular-nums; }
+.upd-list b { font-size: 18.5px; font-weight: 500; line-height: 1.4; }
+.upd-list small { grid-column: 2; }
+.upd-none { padding: 22px 12px; font-size: 17px; color: var(--t-muted); }
+.upd-fine { margin: 18px 12px 0; font-size: 15px; line-height: 1.55; color: var(--t-muted); }
+.upd-fine a { color: var(--t-accent); }
+.upd-pick button:focus-visible, .upd a:focus-visible, .how-end button:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+@media (max-width: 820px) {
+  .how-steps { display: none; }
+  .how-list li { grid-template-columns: 1fr; }
+  .how-list li > div { padding: 18px 20px; }
+  .how-list h3 { position: static; width: auto; height: auto; clip-path: none; margin: 0 0 4px; font: 600 15px 'Barlow', sans-serif; color: var(--t-accent); }
+  .how-p h3::before { content: "1. "; } .how-s h3::before { content: "2. "; } .how-t h3::before { content: "3. "; }
+  .upd-list a { grid-template-columns: auto 1fr; gap: 4px 14px; padding: 16px 6px; }
+  .upd-list b { grid-column: 1 / -1; } .upd-list time { order: 2; } .upd-list small { grid-column: 2; order: 3; }
+  .upd-fine { margin-inline: 6px; }
+}
 </style>
 <script>
 /* Appearance: apply the saved scheme / mode / motion before first paint (per-device, localStorage "mk-look") */
@@ -4480,7 +4424,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   <div class="sec-nav-inner">
     <a class="sec-nav-link active" href="#top">Home</a>
     <a class="sec-nav-link highlight" href="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website" target="_blank" rel="noopener" data-myo-start>Plan your first week</a>
-    <a class="sec-nav-link" href="#about">About Us</a>
+    <a class="sec-nav-link" href="#about">How It Works</a>
+    <a class="sec-nav-link" href="#updates">Industry Updates</a>
     <a class="sec-nav-link" href="mailto:hahmed035@gmail.com?subject=Careers%20at%20Merakinetics">Careers</a>
     <a class="sec-nav-link" href="mailto:hahmed035@gmail.com?subject=Support%20request">Support</a>
     <a class="sec-nav-link" href="https://merakinetics-inc.github.io/Myokinetics-OS-/" target="_blank" rel="noopener" data-myo-app>Myo App</a>
@@ -4812,101 +4757,46 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 
 <div class="sep"></div>
 
-<!-- ── ECOSYSTEM SECTION ── -->
-<section class="ecosystem" id="about">
+<!-- ── HOW IT WORKS: problem, solution, technology ── -->
+<section class="how" id="about">
   <div class="section-header reveal">
-    <h2>Build Your Complete Ecosystem.</h2>
+    <h2>How It Works.</h2>
     <div class="accent-line"></div>
-    <p>Forget one-size-fits-all. Our modular rack systems offer infinite configurability — build a complete gym experience tailored entirely to you.</p>
+    <p>Four everyday training problems, what we’re building for each one, and the technology behind it.</p>
   </div>
 
-  <div class="product-showcase reveal">
-    <!-- Product 1 -->
-    <div class="product-item product-item-tall">
-      <div class="product-label-top" style="left:10px;">Infinitely<br>Configurable</div>
-      <div class="product-visual">
-        <div class="product-bar" style="width:60%;height:180px;left:20%;"></div>
-        <div class="product-bar" style="width:20%;height:220px;left:10%;border-left:2px solid color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 30%, transparent);"></div>
-        <div class="product-bar" style="width:20%;height:200px;right:10%;"></div>
-      </div>
-      <div style="padding:12px;font-family:'Barlow Condensed';font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);">MK-2000 Series</div>
-    </div>
-
-    <!-- Product 2 (center, tallest) -->
-    <div class="product-item product-item-mid" style="border-color:color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 40%, transparent);">
-      <div class="scan-line" style="animation-duration:4s;"></div>
-      <div class="product-label-top" style="left:10px;color:var(--cyan);">Primary System</div>
-      <div class="product-visual">
-        <div class="product-bar" style="width:55%;height:230px;left:22%;border-color:color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 60%, transparent);"></div>
-        <div class="weights" style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);">
-          <div class="weight-disc" style="width:28px;height:28px;"></div>
-          <div class="weight-disc" style="width:34px;height:34px;"></div>
-          <div class="weight-disc" style="width:40px;height:40px;border-color:color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 50%, transparent);background:color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 8%, transparent);"></div>
-          <div class="weight-disc" style="width:34px;height:34px;"></div>
-          <div class="weight-disc" style="width:28px;height:28px;"></div>
-        </div>
-      </div>
-      <div style="padding:12px;font-family:'Barlow Condensed';font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--cyan);">MK-Pro Rack System</div>
-    </div>
-
-    <!-- Product 3 -->
-    <div class="product-item product-item-wide">
-      <div class="product-label-top" style="right:10px;flex-direction:row;">
-        <span>Integrated Accessory Rack</span>
-        <span style="width:20px;height:1px;background:var(--grey);display:block;"></span>
-      </div>
-      <div class="product-visual">
-        <div class="product-bar" style="width:80%;height:160px;left:10%;"></div>
-        <div style="position:absolute;bottom:40px;display:flex;gap:6px;">
-          <div style="width:18px;height:18px;border-radius:50%;border:1px solid color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 30%, transparent);background:color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 6%, transparent);"></div>
-          <div style="width:22px;height:22px;border-radius:50%;border:1px solid color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 30%, transparent);"></div>
-          <div style="width:18px;height:18px;border-radius:50%;border:1px solid color-mix(in srgb, color-mix(in srgb, var(--t-fg) 42%, var(--t-muted)) 25%, transparent);"></div>
-        </div>
-      </div>
-      <div style="padding:12px;font-family:'Barlow Condensed';font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);">MK-Access</div>
-    </div>
-
-    <!-- Product 4 -->
-    <div class="product-item product-item-sm">
-      <div class="product-visual">
-        <div class="product-bar" style="width:50%;height:140px;left:25%;"></div>
-      </div>
-      <div style="padding:12px;font-family:'Barlow Condensed';font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);">MK-Flex</div>
-    </div>
+  <div class="how-steps" aria-hidden="true">
+    <div><b>1</b>The problem</div>
+    <div><b>2</b>Our solution</div>
+    <div><b>3</b>The technology</div>
   </div>
 
-  <div style="text-align:center;margin:20px 0 40px;">
-    <button class="btn-primary" style="opacity:1;animation:none;" data-go="mailto:hahmed035@gmail.com?subject=Facility%20Planning%20Kit%20request">Request a Facility Planning Kit</button>
-  </div>
+  <ol class="how-list">
+    <li class="reveal">
+      <div class="how-p"><h3>The problem</h3><p>Heavy dumbbells have to be kicked up into place, often with a spotter.</p></div>
+      <div class="how-s"><h3>Our solution</h3><p><strong>Dumbbell Hangers</strong>Your dumbbells hang from a standard barbell on the rack, so they’re in place before you lift.</p></div>
+      <div class="how-t"><h3>The technology</h3><p><span class="how-now">First units</span>A mechanical mount. No electronics.</p></div>
+    </li>
+    <li class="reveal">
+      <div class="how-p"><h3>The problem</h3><p>Single-leg squats take balance that many people are still building.</p></div>
+      <div class="how-s"><h3>Our solution</h3><p><strong>APS Machine</strong>An assisted pistol squat, designed to follow the natural path of the movement.</p></div>
+      <div class="how-t"><h3>The technology</h3><p><span class="how-now">First units</span>Our own hip mechanism, now a prototype.</p><p><span class="how-later">Planned</span>LiDAR and AR cues for balance.</p></div>
+    </li>
+    <li class="reveal">
+      <div class="how-p"><h3>The problem</h3><p>In cable rotations, the hips and shoulders can take over from the core.</p></div>
+      <div class="how-s"><h3>Our solution</h3><p><strong>ISO Flow</strong>A center-axis machine made for rotational core training.</p></div>
+      <div class="how-t"><h3>The technology</h3><p><span class="how-now">First units</span>A center-axis frame, now a prototype.</p><p><span class="how-later">Planned</span>Motion and torque sensing.</p></div>
+    </li>
+    <li class="reveal">
+      <div class="how-p"><h3>The problem</h3><p>Your sleep, food and training sit in different apps.</p></div>
+      <div class="how-s"><h3>Our solution</h3><p><strong>Myo</strong>One app that turns them into a short plan for today.</p></div>
+      <div class="how-t"><h3>The technology</h3><p><span class="how-now">Today</span>Beta in your browser, with form checks by phone camera.</p><p><span class="how-later">Planned</span>Phone apps, and data from our machines.</p></div>
+    </li>
+  </ol>
 
-  <div class="feature-grid reveal">
-    <div class="feature-card">
-      <div class="feat-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <div>
-        <div class="feat-title">Scalable Gym Solutions</div>
-        <div class="feat-desc">Start lean, expand infinitely. Every module integrates seamlessly as your facility grows.</div>
-      </div>
-    </div>
-    <div class="feature-card">
-      <div class="feat-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
-      </div>
-      <div>
-        <div class="feat-title">High-Capacity Workflow</div>
-        <div class="feat-desc">Seamless machine integration built for maximum training efficiency across multiple users.</div>
-      </div>
-    </div>
-    <div class="feature-card">
-      <div class="feat-icon">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      </div>
-      <div>
-        <div class="feat-title">Facility Demo Program</div>
-        <div class="feat-desc">Experience the full Merakinetics ecosystem before you commit. See it. Feel it. Own it.</div>
-      </div>
-    </div>
+  <div class="how-end reveal">
+    <button class="btn-primary" data-go="https://merakinetics-inc.github.io/Myokinetics-OS-/start.html?src=website" data-myo-start>Try Myo</button>
+    <button class="btn-primary" data-go="mailto:hahmed035@gmail.com?subject=Facility%20Planning%20Kit%20request">Request a Facility Planning Kit</button>
   </div>
 </section>
 
@@ -6254,6 +6144,22 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 
 <div class="sep"></div>
 
+<!-- ── INDUSTRY UPDATES: headlines come from industry-updates.json ── -->
+<section class="upd" id="updates">
+  <div class="section-header reveal">
+    <h2>Industry Updates.</h2>
+    <div class="accent-line"></div>
+    <p>What we’re reading about health, wellness and fitness technology.</p>
+  </div>
+  <div class="upd-box">
+    <div class="upd-pick" role="group" aria-label="Topic" hidden></div>
+    <ul class="upd-list" aria-live="polite"><li class="upd-none">Loading headlines…</li></ul>
+    <p class="upd-fine"><span id="upd-when"></span>Headlines belong to <a href="https://wellnessintelligence.ae/" target="_blank" rel="noopener noreferrer">Wellness Intelligence</a> and <a href="https://www.lngvtnews.com/" target="_blank" rel="noopener noreferrer">LNGVT News</a>, and open on their sites. We don’t check their claims, and a link isn’t a partnership or a recommendation.</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
 <!-- INVESTOR RELATIONS -->
 <section class="investor-section" id="investors">
   <div class="section-header reveal">
@@ -6436,7 +6342,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
       <div class="footer-col">
         <div class="footer-col-title">Company</div>
         <a href="#top" class="footer-col-link">Home</a>
-        <a href="#about" class="footer-col-link">About Us</a>
+        <a href="#about" class="footer-col-link">How It Works</a>
+        <a href="#updates" class="footer-col-link">Industry Updates</a>
         <a href="mailto:hahmed035@gmail.com?subject=Careers%20at%20Merakinetics" class="footer-col-link">Careers</a>
       </div>
       <div class="footer-col">
@@ -6564,6 +6471,38 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
     if (url.startsWith('mailto:')) location.href = url;
     else window.open(url, '_blank', 'noopener');
   });
+
+  // Industry updates: headlines from industry-updates.json, each one opens on the publisher's site
+  (async () => {
+    const list = document.querySelector('.upd-list'), pick = document.querySelector('.upd-pick');
+    if (!list) return;
+    const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
+    const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(+d.slice(0, 4) === new Date().getFullYear() ? {} : { year: 'numeric' }) });
+    try {
+      const r = await fetch('industry-updates.json');
+      if (!r.ok) throw new Error('answered ' + r.status);
+      const { checked, items } = await r.json();
+      const good = items.filter((i) => i.t && /^https:\/\/\S+$/.test(i.url)).sort((a, b) => b.date.localeCompare(a.date));
+      if (!good.length) throw new Error('no headlines');
+      const draw = (topic) => {
+        list.replaceChildren(...good.filter((i) => !topic || i.topic === topic).map((i) => {
+          const li = make('li', ''), a = make('a', ''), when = make('time', (i.about ? 'About ' : '') + day(i.date));
+          a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; when.dateTime = i.date;
+          a.append(when, make('b', i.t), make('small', i.src)); li.append(a); return li;
+        }));
+        pick.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+      };
+      const topics = [...new Set(good.map((i) => i.topic).filter(Boolean))].sort();
+      if (topics.length > 1) {
+        pick.append(...['', ...topics].map((t) => { const b = make('button', t || 'All'); b.type = 'button'; b.dataset.topic = t; b.onclick = () => draw(t); return b; }));
+        pick.hidden = false;
+      }
+      draw('');
+      document.getElementById('upd-when').textContent = 'Last checked ' + day(checked) + '. ';
+    } catch {
+      list.replaceChildren(Object.assign(make('li', 'The headlines didn’t load. You can read them on the two sites below.'), { className: 'upd-none' }));
+    }
+  })();
 
   // Notify Me: emails the address the visitor typed
   const notifyBtn = document.querySelector('.roadmap-email-btn');
