@@ -4238,6 +4238,7 @@ nav .mk-mode-btn + .mk-look-btn { margin-left: 6px; }
 .upd-box { width: 100%; max-width: 860px; margin: 0 auto; }
 .upd-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px; }
 .upd-pick[hidden] { display: none; }
+#upd-more { margin: 18px 0 0; }
 .upd-pick button { min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--t-fg) 22%, transparent); background: none; color: color-mix(in srgb, var(--t-fg) 55%, var(--t-muted)); font: 500 15.5px 'Barlow', sans-serif; cursor: pointer; }
 .upd-pick button:hover { border-color: var(--t-accent); color: var(--t-fg); }
 .upd-pick button[aria-pressed="true"] { border-color: var(--t-accent); background: color-mix(in srgb, var(--t-accent) 16%, transparent); color: var(--t-fg); }
@@ -6154,7 +6155,8 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
   <div class="upd-box">
     <div class="upd-pick" role="group" aria-label="Topic" hidden></div>
     <ul class="upd-list" aria-live="polite"><li class="upd-none">Loading headlines…</li></ul>
-    <p class="upd-fine"><span id="upd-when"></span>Headlines belong to <a href="https://wellnessintelligence.ae/" target="_blank" rel="noopener noreferrer">Wellness Intelligence</a> and <a href="https://www.lngvtnews.com/" target="_blank" rel="noopener noreferrer">LNGVT News</a>, and open on their sites. We don’t check their claims, and a link isn’t a partnership or a recommendation.</p>
+    <div class="upd-pick" id="upd-more" hidden><button type="button">Show all</button></div>
+    <p class="upd-fine"><span id="upd-when"></span>Each headline belongs to the site named under it, and opens there. We don’t check their claims, and a link isn’t a partnership or a recommendation.</p>
   </div>
 </section>
 
@@ -6474,20 +6476,25 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
 
   // Industry updates: headlines from industry-updates.json, each one opens on the publisher's site
   (async () => {
-    const list = document.querySelector('.upd-list'), pick = document.querySelector('.upd-pick');
+    const list = document.querySelector('.upd-list'), pick = document.querySelector('.upd-pick[role]');
     if (!list) return;
     const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text; return e; };
     const day = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(+d.slice(0, 4) === new Date().getFullYear() ? {} : { year: 'numeric' }) });
     try {
       const r = await fetch('industry-updates.json');
       if (!r.ok) throw new Error('answered ' + r.status);
-      const { checked, items } = await r.json();
-      const good = items.filter((i) => i.t && /^https:\/\/\S+$/.test(i.url)).sort((a, b) => b.date.localeCompare(a.date));
-      if (!good.length) throw new Error('no headlines');
-      const draw = (topic) => {
-        list.replaceChildren(...good.filter((i) => !topic || i.topic === topic).map((i) => {
-          const li = make('li', ''), a = make('a', ''), when = make('time', (i.about ? 'About ' : '') + day(i.date));
-          a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; when.dateTime = i.date;
+      const { updated, items } = await r.json();
+      const good = items.filter((i) => i.t && /^https:\/\/\S+$/.test(i.url)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (!good.length) { list.replaceChildren(Object.assign(make('li', 'Nothing to share right now.'), { className: 'upd-none' })); return; }
+      const more = document.getElementById('upd-more'), first = 8;
+      const draw = (topic, all) => {
+        const show = good.filter((i) => !topic || i.topic === topic);
+        more.hidden = all || show.length <= first;
+        more.firstElementChild.textContent = 'Show all ' + show.length;
+        more.firstElementChild.onclick = () => { draw(topic, true); list.children[first].firstChild.focus(); };
+        list.replaceChildren(...(all ? show : show.slice(0, first)).map((i) => {
+          const li = make('li', ''), a = make('a', ''), when = make('time', i.date ? (i.about ? 'About ' : '') + day(i.date) : '');
+          a.href = i.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; if (i.date) when.dateTime = i.date;
           a.append(when, make('b', i.t), make('small', i.src)); li.append(a); return li;
         }));
         pick.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
@@ -6498,9 +6505,9 @@ r.setAttribute('data-fx',v.fx==='calm'?'calm':'full');})();
         pick.hidden = false;
       }
       draw('');
-      document.getElementById('upd-when').textContent = 'Last checked ' + day(checked) + '. ';
+      if (updated) document.getElementById('upd-when').textContent = 'List updated ' + day(updated) + '. ';
     } catch {
-      list.replaceChildren(Object.assign(make('li', 'The headlines didn’t load. You can read them on the two sites below.'), { className: 'upd-none' }));
+      list.replaceChildren(Object.assign(make('li', 'The headlines didn’t load. Please try again in a few minutes.'), { className: 'upd-none' }));
     }
   })();
 
